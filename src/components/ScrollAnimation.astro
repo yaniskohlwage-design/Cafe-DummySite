@@ -1,0 +1,113 @@
+---
+interface Props {
+  videoSrc?: string
+}
+const { videoSrc = "/videos/coffee.mp4" } = Astro.props
+---
+
+<section class="relative w-full" style="height: 300vh;">
+  <div class="coffee-scene sticky top-0 w-full h-screen flex items-center justify-center bg-white" aria-hidden="true">
+    <canvas class="coffee-canvas block w-full h-full"></canvas>
+    <video
+      class="coffee-video hidden"
+      src={videoSrc}
+      muted
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+  </div>
+</section>
+
+<script>
+  const CAPTURE_FPS  = 24
+  const SCROLL_RANGE = 0.32
+  const CAPTURE_SIZE = 720
+  const START_TIME   = 0
+
+  let sharedFrames: ImageBitmap[] = []
+  let loadPromise: Promise<void> | null = null
+  let firstFrameCbs: Array<() => void> = []
+
+  async function ensureFrames(video: HTMLVideoElement): Promise<void> {
+    if (loadPromise) return loadPromise
+    loadPromise = (async () => {
+      await new Promise<void>(r => {
+        if (video.readyState >= 1) r()
+        else video.addEventListener('loadedmetadata', () => r(), { once: true })
+      })
+      const duration   = video.duration
+      const usable     = duration - START_TIME
+      const frameCount = Math.round(usable * CAPTURE_FPS)
+
+      for (let i = 0; i < frameCount; i++) {
+        video.currentTime = START_TIME + (i / Math.max(frameCount - 1, 1)) * usable
+        await new Promise<void>(r =>
+          video.addEventListener('seeked', () => r(), { once: true })
+        )
+        const bm = await createImageBitmap(video, {
+          resizeWidth: CAPTURE_SIZE,
+          resizeHeight: CAPTURE_SIZE,
+          resizeQuality: 'medium',
+        })
+        sharedFrames.push(bm)
+        if (i === 0) { firstFrameCbs.forEach(cb => cb()); firstFrameCbs = [] }
+      }
+    })()
+    return loadPromise
+  }
+
+  function drawBitmap(ctx: CanvasRenderingContext2D, bm: ImageBitmap, w: number, h: number) {
+    const scale = Math.max(w / bm.width, h / bm.height)
+    const sw = bm.width * scale
+    const sh = bm.height * scale
+    const ox = (w - sw) * 0.5
+    const oy = (h - sh) * 0.5
+    ctx.clearRect(0, 0, w, h)
+    ctx.drawImage(bm, ox, oy, sw, sh)
+  }
+
+  function initScene(scene: Element) {
+    const canvas  = scene.querySelector('.coffee-canvas') as HTMLCanvasElement
+    const video   = scene.querySelector('.coffee-video')  as HTMLVideoElement
+    const ctx     = canvas.getContext('2d')!
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let w = 0, h = 0, currentIdx = 0
+
+    function resize() {
+      const el = scene as HTMLElement
+      w = el.clientWidth; h = el.clientHeight
+      if (w === 0 || h === 0) return
+      canvas.width = w; canvas.height = h
+      if (sharedFrames[currentIdx]) drawBitmap(ctx, sharedFrames[currentIdx], w, h)
+    }
+    new ResizeObserver(resize).observe(scene)
+    requestAnimationFrame(() => resize())
+
+    const section = scene.closest('section') as HTMLElement
+
+    window.addEventListener('scroll', () => {
+      if (reduced || sharedFrames.length === 0) return
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY
+      const scrolled = window.scrollY - sectionTop
+      const sectionHeight = section.offsetHeight - window.innerHeight
+      const progress = Math.max(0, Math.min(scrolled / (sectionHeight * SCROLL_RANGE), 1))
+      const idx = Math.min(Math.floor(progress * sharedFrames.length), sharedFrames.length - 1)
+      if (idx !== currentIdx) { currentIdx = idx; drawBitmap(ctx, sharedFrames[idx], w, h) }
+    }, { passive: true })
+
+    function showFirst() {
+      if (!sharedFrames[0]) return
+      if (w === 0 || h === 0) { requestAnimationFrame(() => { resize(); showFirst() }); return }
+      drawBitmap(ctx, sharedFrames[0], w, h)
+    }
+    if (sharedFrames[0]) showFirst()
+    else firstFrameCbs.push(showFirst)
+    ensureFrames(video)
+  }
+
+  document.querySelectorAll<Element>('.coffee-scene:not([data-init])').forEach(scene => {
+    scene.setAttribute('data-init', '1')
+    initScene(scene)
+  })
+</script>

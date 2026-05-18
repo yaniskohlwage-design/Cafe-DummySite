@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro'
+import CTAButton from '../components/CTAButton.astro'
+---
+
+<Layout title="Über uns – Kontur Kaffee" description="Die Geschichte hinter Kontur Kaffee – Specialty Coffee und Gemeinschaft im Schanzenviertel.">
+  <main class="bg-kontur-bg">
+    <!-- Header -->
+    <section class="pt-40 pb-24 px-6 bg-kontur-espresso">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-kontur-orange mb-4 fade-in">Über uns</p>
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-kontur-bg fade-in">
+          Kaffee ist<br />unser Handwerk.
+        </h1>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="py-24 px-6">
+      <div class="mx-auto max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        <div class="fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=700&auto=format&fit=crop"
+            alt="Kontur Kaffee Innenraum"
+            class="w-full aspect-[3/4] object-cover rounded-2xl"
+          />
+        </div>
+        <div class="fade-in">
+          <h2 class="text-2xl font-bold tracking-tight text-kontur-espresso mb-6">Die Geschichte</h2>
+          <p class="text-kontur-muted leading-relaxed mb-4">
+            Kontur Kaffee eröffnete im Frühling 2022 in einem kleinen Ladenlokal im Schanzenviertel.
+            Was als Ein-Personen-Projekt von Lena Brandt begann, ist heute ein kleines, eingespieltes Team.
+          </p>
+          <p class="text-kontur-muted leading-relaxed mb-4">
+            Der Name steht für Klarheit – sowohl im Geschmack als auch in der Kommunikation.
+            Wir sagen dir, woher dein Kaffee kommt, wer ihn angebaut hat und wie er geröstet wurde.
+          </p>
+          <p class="text-kontur-muted leading-relaxed">
+            Direktimport, transparente Preisketten und eine bewusste Auswahl an Farmpartnern –
+            das ist kein Marketing, das ist unser Standard.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Werte -->
+    <section class="py-24 px-6 bg-kontur-espresso">
+      <div class="mx-auto max-w-5xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-kontur-orange mb-14 text-center fade-in">Unsere Werte</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+          {[
+            { title: "Transparenz", text: "Wir kommunizieren offen über Herkunft, Röstung und Preise." },
+            { title: "Qualität", text: "Kleine Chargen, höchste Sorgfalt – von der Farm bis zur Tasse." },
+            { title: "Gemeinschaft", text: "Unser Café ist ein Ort für Begegnung, nicht nur für Kaffee." },
+          ].map(v => (
+            <div class="fade-in">
+              <h3 class="text-base font-semibold text-kontur-bg mb-3">{v.title}</h3>
+              <p class="text-sm text-kontur-bg/60 leading-relaxed">{v.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 px-6 text-center">
+      <p class="text-kontur-muted mb-6 fade-in">Neugierig geworden?</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+        <CTAButton href="/menu" variant="primary">Unsere Karte</CTAButton>
+        <CTAButton href="/kontakt" variant="outline">Kontakt aufnehmen</CTAButton>
+      </div>
+    </section>
+  </main>
+</Layout>

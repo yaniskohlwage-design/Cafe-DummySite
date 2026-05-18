@@ -1,0 +1,8 @@
+[build]
+  command = "astro build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/404"
+  status = 404

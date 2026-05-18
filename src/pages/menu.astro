@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const espresso = [
+  { name: "Ristretto", price: "2,50 €", desc: "Intensiv, konzentriert." },
+  { name: "Espresso", price: "2,80 €", desc: "Der Klassiker. Klar und balanciert." },
+  { name: "Doppio", price: "3,40 €", desc: "Doppelte Portion, doppelter Genuss." },
+  { name: "Macchiato", price: "3,20 €", desc: "Espresso mit einem Hauch Milchschaum." },
+  { name: "Cappuccino", price: "3,80 €", desc: "Espresso, Milch, Schaum – das Trio." },
+  { name: "Flat White", price: "4,00 €", desc: "Weniger Schaum, mehr Kaffeegeschmack." },
+  { name: "Latte Macchiato", price: "4,20 €", desc: "Milch mit Espresso-Shot." },
+]
+
+const filter = [
+  { name: "Batch Brew", price: "3,50 €", desc: "Täglich frisch gebrüht, für unterwegs." },
+  { name: "V60 Pour Over", price: "4,50 €", desc: "Handgefiltert, aromatisch komplex." },
+  { name: "Chemex", price: "5,00 €", desc: "Klar, sauber, seidig." },
+  { name: "Cold Brew", price: "4,80 €", desc: "18 Stunden kalt extrahiert." },
+]
+
+const spezialitaeten = [
+  { name: "Oat Milk Latte", price: "4,80 €", desc: "Mit cremiger Hafermilch." },
+  { name: "Kontur Signature", price: "5,50 €", desc: "Unser hausgemachter Blend – saison­al." },
+  { name: "Affogato", price: "5,00 €", desc: "Espresso trifft Vanilleeis." },
+  { name: "Matcha Latte", price: "4,60 €", desc: "Bio-Matcha, aufgeschäumt." },
+]
+---
+
+<Layout title="Menü – Kontur Kaffee" description="Unsere Kaffeekarte: Espresso, Filter Coffee und Spezialitäten aus dem Schanzenviertel.">
+  <main class="pt-48 pb-24 px-6 min-h-screen bg-kontur-bg">
+    <div class="mx-auto max-w-3xl">
+      <div class="mb-16 fade-in">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-kontur-orange mb-3">Getränkekarte</p>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-kontur-espresso">Unsere Karte</h1>
+      </div>
+
+      <!-- Espresso -->
+      <div id="espresso" class="mb-16">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.25em] text-kontur-orange mb-6 fade-in">Espresso Bar</h2>
+        <div class="divide-y divide-kontur-espresso/8">
+          {espresso.map(item => (
+            <div class="flex items-baseline justify-between py-4 fade-in">
+              <div>
+                <span class="font-medium text-kontur-espresso">{item.name}</span>
+                <span class="text-sm text-kontur-muted ml-3">{item.desc}</span>
+              </div>
+              <span class="text-sm font-semibold text-kontur-espresso ml-4 shrink-0">{item.price}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div id="filter" class="mb-16">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.25em] text-kontur-orange mb-6 fade-in">Filter Coffee</h2>
+        <div class="divide-y divide-kontur-espresso/8">
+          {filter.map(item => (
+            <div class="flex items-baseline justify-between py-4 fade-in">
+              <div>
+                <span class="font-medium text-kontur-espresso">{item.name}</span>
+                <span class="text-sm text-kontur-muted ml-3">{item.desc}</span>
+              </div>
+              <span class="text-sm font-semibold text-kontur-espresso ml-4 shrink-0">{item.price}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Spezialitäten -->
+      <div id="spezialitaeten">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.25em] text-kontur-orange mb-6 fade-in">Spezialitäten</h2>
+        <div class="divide-y divide-kontur-espresso/8">
+          {spezialitaeten.map(item => (
+            <div class="flex items-baseline justify-between py-4 fade-in">
+              <div>
+                <span class="font-medium text-kontur-espresso">{item.name}</span>
+                <span class="text-sm text-kontur-muted ml-3">{item.desc}</span>
+              </div>
+              <span class="text-sm font-semibold text-kontur-espresso ml-4 shrink-0">{item.price}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p class="mt-12 text-xs text-kontur-muted fade-in">
+        Alle Preise inkl. MwSt. · Milchalternativen (Hafer, Soja, Mandel) gegen Aufpreis (0,50 €) erhältlich.
+      </p>
+    </div>
+  </main>
+</Layout>

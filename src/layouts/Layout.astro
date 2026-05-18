@@ -1,23 +1,59 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string
+  description?: string
+  hideHeaderFooter?: boolean
+}
+
+const {
+  title = "Kontur Kaffee – Specialty Coffee Hamburg",
+  description = "Specialty Coffee aus dem Herzen des Schanzenviertels. Jeden Tag frisch geröstet, mit Leidenschaft zubereitet.",
+  hideHeaderFooter = false,
+} = Astro.props
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://kontur-kaffee.de")
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+  </head>
+  <body class="overflow-x-hidden">
+    {!hideHeaderFooter && <Header />}
+    <slot />
+    {!hideHeaderFooter && <Footer />}
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible')
+              observer.unobserve(entry.target)
+            }
+          })
+        },
+        { threshold: 0.12 }
+      )
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el))
+    </script>
+  </body>
+</html>

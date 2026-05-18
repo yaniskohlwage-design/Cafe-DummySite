@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const images = [
+  { src: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop", alt: "Kaffee Overhead" },
+  { src: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop", alt: "Café Interior" },
+  { src: "https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop", alt: "Latte Art" },
+  { src: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop", alt: "Café Raum" },
+  { src: "https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&w=800&auto=format&fit=crop", alt: "Kaffeebohnen" },
+  { src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop", alt: "Espresso" },
+  { src: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=800&auto=format&fit=crop", alt: "Cappuccino" },
+  { src: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=800&auto=format&fit=crop", alt: "Kaffeemaschine" },
+  { src: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=800&auto=format&fit=crop", alt: "Kaffeetasse" },
+]
+---
+
+<Layout title="Galerie – Kontur Kaffee" description="Impressionen aus dem Kontur Kaffee im Schanzenviertel Hamburg.">
+  <main class="pt-32 pb-24 px-6 min-h-screen bg-kontur-bg">
+    <div class="mx-auto max-w-5xl">
+      <div class="mb-16 fade-in">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-kontur-orange mb-3">Einblicke</p>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-kontur-espresso">Galerie</h1>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {images.map((img, i) => (
+          <div
+            class:list={[
+              "overflow-hidden rounded-xl fade-in",
+              i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-square",
+            ]}
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              loading={i > 2 ? "lazy" : "eager"}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>
